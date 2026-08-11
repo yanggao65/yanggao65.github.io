@@ -19,7 +19,7 @@ redirect_from:
         <a href="https://giesbusiness.illinois.edu/profile/yang-gao">University of Illinois Urbana-Champaign, Gies College of Business</a>
       </p>
       <p class="kh-preview__intro">
-        I am an Assistant Professor of Business Administration at the Gies College of Business, University of Illinois Urbana-Champaign. I study how digital technologies shape information, platforms, and customer interactions, with a focus on misinformation, artificial intelligence, and customer service. Before joining Gies in 2023, I was an Assistant Professor of Information Systems at Singapore Management University. I earned my Ph.D. in Business Administration from the University of Rochester in 2021.
+        I am an Assistant Professor of Business Administration at the Gies College of Business, University of Illinois Urbana-Champaign. I study how digital technologies shape information, platforms, and customer interactions, with a focus on social media, misinformation, artificial intelligence, and customer service. Before joining Gies in 2023, I was an Assistant Professor of Information Systems at Singapore Management University. I earned my Ph.D. in Business Administration from the University of Rochester in 2021.
       </p>
       <div class="kh-preview__contact" aria-label="Profile links">
         <a href="mailto:ygao1@illinois.edu">Email</a>
