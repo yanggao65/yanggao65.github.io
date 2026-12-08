@@ -1,0 +1,44 @@
+{% assign entry = include.paper %}
+<article class="kh-preview__paper" id="{{ entry.id | escape }}">
+  <div class="kh-preview__paper-heading">
+    <h4>{% if entry.title_url %}<a href="{{ entry.title_url | escape }}">{{ entry.title | escape }}</a>{% else %}{{ entry.title | escape }}{% endif %}</h4>
+  </div>
+  <p class="kh-preview__paper-meta">
+    <span class="kh-preview__paper-authors">{% for author in entry.authors %}{% if author == site.data.profile.name %}<strong>{{ author | escape }}</strong>{% else %}{{ author | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}.</span>
+    <span class="kh-preview__paper-venue">
+      {% if entry.status %}<span class="kh-preview__paper-status">{{ entry.status | escape }}</span> at {% endif -%}
+      <strong><em>{{ entry.journal | escape }}</em></strong>{% if entry.volume %}, {{ entry.volume }}{% if entry.issue %}({{ entry.issue }}){% endif %}{% endif %}{% if entry.pages %}, {{ entry.pages | escape }}{% endif %}{% if entry.year %}, {{ entry.year }}{% endif %}.
+    </span>
+  </p>
+  {% if entry.abstract or entry.paper_url or entry.slides_url %}
+  <div class="kh-preview__paper-actions">
+    {% if entry.abstract %}
+    <details class="kh-preview__abstract">
+      <summary aria-label="Abstract: {{ entry.title | escape }}">Abstract</summary>
+      <div class="kh-preview__abstract-body"><p>{{ entry.abstract | escape }}</p></div>
+    </details>
+    {% endif %}
+    {% if entry.paper_url %}<a class="kh-preview__paper-button" href="{{ entry.paper_url | escape }}" aria-label="Paper: {{ entry.title | escape }}">Paper</a>{% endif %}
+    {% if entry.slides_url %}<a class="kh-preview__paper-button" href="{{ entry.slides_url | escape }}" aria-label="Slides: {{ entry.title | escape }}">Slides</a>{% endif %}
+  </div>
+  {% endif %}
+  {% if entry.recognition %}
+    {% assign note = entry.recognition %}
+    {% assign default_note_id = entry.id | append: '-recognition' %}
+    {% assign note_id = note.id | default: default_note_id %}
+    <div class="kh-preview__mentions kh-preview__mentions--recognition">
+      <span class="kh-preview__mention-label" id="{{ note_id | escape }}">{{ note.label | escape }}</span>
+      <ul class="kh-preview__award-list" role="list" aria-labelledby="{{ note_id | escape }}">
+        {% for item in note.items %}<li class="kh-preview__award-note">{{ item | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+  {% if entry.media %}
+  <div class="kh-preview__mentions">
+    <span class="kh-preview__mention-label">Featured in</span>
+    <div class="kh-preview__mention-links">
+      {% for mention in entry.media %}<a href="{{ mention.url | escape }}">{{ mention.title | escape }}</a>{% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</article>

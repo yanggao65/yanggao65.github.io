@@ -1,0 +1,31 @@
+- src: /images/misc/cat4.jpg
+  thumbnail: /images/misc/thumbnails/cat4.webp
+  width: 3024
+  height: 4032
+  alt: Ice Cream looking up beside a window
+- src: /images/misc/cat3.JPG
+  thumbnail: /images/misc/thumbnails/cat3.webp
+  width: 1290
+  height: 2283
+  alt: Ice Cream looking at the camera
+- src: /images/misc/cat1.jpg
+  thumbnail: /images/misc/thumbnails/cat1.webp
+  width: 4032
+  height: 3024
+  alt: Ice Cream in a quiet moment
+- src: /images/misc/fxn%202026-02-12%2014084605CB2674C650.JPG
+  thumbnail: /images/misc/thumbnails/cat5.webp
+  width: 4032
+  height: 3024
+  alt: Ice Cream resting with a cheek against a gray cushion
+  position: left center
+- src: /images/misc/5a047fee0acc7e8479a76261ef8df720.JPG
+  thumbnail: /images/misc/thumbnails/cat6.webp
+  width: 3025
+  height: 4033
+  alt: Ice Cream looking at the camera while being held
+- src: /images/misc/5ccfbc5e866fa8b132ddc6467a3f793a.JPG
+  thumbnail: /images/misc/thumbnails/cat7.webp
+  width: 1280
+  height: 1707
+  alt: Ice Cream reaching a paw out of a cat-shaped opening in a wooden cubby

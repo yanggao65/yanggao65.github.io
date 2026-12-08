@@ -1,5 +1,20 @@
 {% include base_path %}
 
+{% if page.classes contains 'redesign-preview' %}
+<a class="kh-skip-link" href="#main-content">Skip to main content</a>
+<header class="kh-site-nav">
+  <nav class="kh-site-nav__inner" aria-label="Primary navigation">
+    <a class="kh-site-nav__brand" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ site.title | escape }}</a>
+    <ul class="kh-site-nav__links" role="list">
+      {% for link in site.data.navigation.main %}
+      <li>
+        <a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>
+{% else %}
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
@@ -21,3 +36,4 @@
     </div>
   </div>
 </div>
+{% endif %}

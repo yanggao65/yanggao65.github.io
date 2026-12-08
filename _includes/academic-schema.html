@@ -1,0 +1,62 @@
+{% assign profile = site.data.profile %}
+{% assign home_url = '/' | absolute_url %}
+{% assign person_id = home_url | append: '#yang-gao' %}
+{% assign website_id = home_url | append: '#website' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": {{ home_url | append: '#profile' | jsonify }},
+      "url": {{ home_url | jsonify }},
+      "name": {{ page.title | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "isPartOf": {"@id": {{ website_id | jsonify }}},
+      "mainEntity": {"@id": {{ person_id | jsonify }}}
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | jsonify }},
+      "url": {{ home_url | jsonify }},
+      "name": {{ site.title | jsonify }}
+    },
+    {
+      "@type": "Person",
+      "@id": {{ person_id | jsonify }},
+      "url": {{ home_url | jsonify }},
+      "name": {{ profile.name | jsonify }},
+      "jobTitle": {{ profile.role | jsonify }},
+      "image": {{ '/images/yang-gao-portrait.webp' | absolute_url | jsonify }},
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": {{ profile.university | jsonify }},
+        "url": {{ profile.university_url | jsonify }}
+      },
+      "knowsAbout": {{ profile.interests | jsonify }},
+      "sameAs": [{{ profile.faculty_url | jsonify }}, {{ profile.scholar_url | jsonify }}{% if profile.orcid_url %}, {{ profile.orcid_url | jsonify }}{% endif %}]
+    }
+    {% for topic in site.data.research %}
+      {% for publication in topic.papers %}
+        {% if publication.year or publication.status == 'Forthcoming' %}
+          {% assign article_id = home_url | append: '#' | append: publication.id %}
+          ,{
+            "@type": "ScholarlyArticle",
+            "@id": {{ article_id | jsonify }},
+            "name": {{ publication.title | jsonify }},
+            "url": {{ publication.title_url | default: article_id | jsonify }},
+            "author": [
+              {% for author in publication.authors %}
+                {% if author == profile.name %}{"@id": {{ person_id | jsonify }}}{% else %}{"@type": "Person", "name": {{ author | jsonify }}}{% endif %}{% unless forloop.last %},{% endunless %}
+              {% endfor %}
+            ],
+            "isPartOf": {"@type": "Periodical", "name": {{ publication.journal | jsonify }}}
+            {% if publication.year %},"datePublished": {{ publication.year | append: '' | jsonify }}{% endif %}
+            {% if publication.doi %},"identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": {{ publication.doi | jsonify }}}{% endif %}
+          }
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  ]
+}
+</script>

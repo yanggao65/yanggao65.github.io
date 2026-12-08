@@ -6,7 +6,9 @@
 {% endif %}
 {% assign seo_url = seo_url | default: site.github.url %}
 
-{% if page.title %}
+{% if page.url == '/' %}
+  {% assign seo_title = page.title %}
+{% elsif page.title %}
   {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: site.title %}
 {% endif %}
 
@@ -16,6 +18,13 @@
 
 {% if site.url %}
   {% assign canonical_url = page.url | replace: "index.html", "" | prepend: site.url %}
+{% endif %}
+
+{% assign share_image = page.header.image | default: page.header.overlay_image %}
+{% if share_image %}
+  {% unless share_image contains "://" %}
+    {% assign share_image = share_image | prepend: '/images/' | absolute_url %}
+  {% endunless %}
 {% endif %}
 
 <title>{{ seo_title | default: site.title }}{% if paginator %}{% unless paginator.page == 1 %} {{ site.title_separator }} {{ site.data.ui-text[site.locale].page | default: "Page" }} {{ paginator.page }}{% endunless %}{% endif %}</title>
@@ -48,7 +57,13 @@
   <meta property="og:url" content="{{ page.url | prepend: seo_url | replace: "/index.html", "/" }}">
 {% endif %}
 
-{% if page.excerpt %}
+{% if seo_description and page.classes contains 'redesign-preview' %}
+  <meta name="description" content="{{ seo_description }}">
+{% endif %}
+
+{% if page.sitemap == false %}<meta name="robots" content="noindex">{% endif %}
+
+{% if page.description or page.excerpt %}
   <meta property="og:description" content="{{ seo_description }}">
 {% endif %}
 
@@ -60,7 +75,7 @@
 
   {% if page.header.image %}
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="{% if page.header.image contains "://" %}{{ page.header.image }}{% else %}{{ page.header.image | prepend: "/images/" | prepend: base_path }}{% endif %}">
+    <meta name="twitter:image" content="{{ share_image | escape }}">
   {% else %}
     <meta name="twitter:card" content="summary">
     {% if site.og_image %}
@@ -71,6 +86,8 @@
   {% if seo_author_twitter %}
     <meta name="twitter:creator" content="@{{ seo_author_twitter }}">
   {% endif %}
+{% elsif share_image and page.classes contains 'redesign-preview' %}
+  <meta name="twitter:card" content="summary_large_image">
 {% endif %}
 
 {% if site.facebook %}
@@ -83,15 +100,23 @@
   {% endif %}
 {% endif %}
 
-{% if page.header.image %}
-  <meta property="og:image" content="{% if page.header.image contains "://" %}{{ page.header.image }}{% else %}{{ page.header.image | prepend: "/images/" | prepend: base_path }}{% endif %}">
-{% elsif page.header.overlay_image %}
-  <meta property="og:image" content="{% if page.header.overlay_image contains "://" %}{{ page.header.overlay_image }}{% else %}{{ page.header.overlay_image | prepend: "/images/" | prepend: base_path }}{% endif %}">
+{% if share_image %}
+  <meta property="og:image" content="{{ share_image | escape }}">
+{% endif %}
+
+{% if page.header.image and page.header.image_alt %}
+  <meta property="og:image:alt" content="{{ page.header.image_alt | escape }}">
 {% endif %}
 
 {% if page.date %}
   <meta property="og:type" content="article">
   <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+{% elsif page.classes contains 'redesign-preview' %}
+  <meta property="og:type" content="website">
+{% endif %}
+
+{% if page.url == '/' and page.classes contains 'redesign-preview' %}
+  {% include academic-schema.html %}
 {% endif %}
 
 {% if paginator.previous_page %}

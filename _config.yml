@@ -135,6 +135,8 @@ exclude:
   - Gruntfile.js
   - LICENSE
   - README
+  - README.md
+  - script
   - Rakefile
   - assets/js/_main.js
   - assets/js/plugins
@@ -191,6 +193,11 @@ collections:
 
 # Defaults
 defaults:
+  # Opt real pages into the sitemap; keep legacy starter URLs reachable.
+  - scope:
+      path: ""
+    values:
+      sitemap: false
   # _posts
   - scope:
       path: ""
