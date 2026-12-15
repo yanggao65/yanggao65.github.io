@@ -3,6 +3,9 @@ main:
   - title: "Research"
     url: /#preview-research
 
+  # - title: "Students"
+  #   url: /students/
+
   # - title: "Talks"
   #   url: /talks/    
 
@@ -11,6 +14,9 @@ main:
     
   - title: "Awards & Honors"
     url: /awards/
+
+  # - title: "Service"
+  #   url: /service/
 
   - title: "Misc"
     url: /misc/

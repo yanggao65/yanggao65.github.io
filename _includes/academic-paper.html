@@ -22,16 +22,25 @@
     {% if entry.slides_url %}<a class="kh-preview__paper-button" href="{{ entry.slides_url | escape }}" aria-label="Slides: {{ entry.title | escape }}">Slides</a>{% endif %}
   </div>
   {% endif %}
+  {% assign related_honors = site.data.honors | where: 'paper_id', entry.id %}
+  {% assign paper_awards = related_honors | where_exp: 'honor', 'honor.kind != "finalist"' %}
+  {% if paper_awards.size > 0 %}
+    {% assign award_label = 'Award' %}
+    {% if paper_awards.size > 1 %}{% assign award_label = 'Awards' %}{% endif %}
+    {% assign default_award_id = entry.id | append: '-awards' %}
+    {% assign award_note_id = entry.award_annotation_id | default: default_award_id %}
+    {% include academic-note.html id=award_note_id label=award_label honors=paper_awards %}
+  {% endif %}
+  {% assign paper_finalists = related_honors | where: 'kind', 'finalist' %}
+  {% if paper_finalists.size > 0 %}
+    {% assign finalist_note_id = entry.id | append: '-finalists' %}
+    {% include academic-note.html id=finalist_note_id label='Recognition' honors=paper_finalists %}
+  {% endif %}
   {% if entry.recognition %}
     {% assign note = entry.recognition %}
     {% assign default_note_id = entry.id | append: '-recognition' %}
     {% assign note_id = note.id | default: default_note_id %}
-    <div class="kh-preview__mentions kh-preview__mentions--recognition">
-      <span class="kh-preview__mention-label" id="{{ note_id | escape }}">{{ note.label | escape }}</span>
-      <ul class="kh-preview__award-list" role="list" aria-labelledby="{{ note_id | escape }}">
-        {% for item in note.items %}<li class="kh-preview__award-note">{{ item | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}
-      </ul>
-    </div>
+    {% include academic-note.html id=note_id label=note.label items=note.items %}
   {% endif %}
   {% if entry.media %}
   <div class="kh-preview__mentions">

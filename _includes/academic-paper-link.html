@@ -1,0 +1,14 @@
+{% for topic in site.data.research %}
+  {% assign linked_paper = topic.papers | where: 'id', include.paper_id | first %}
+  {% if linked_paper %}
+    <a href="{{ '/' | relative_url }}#{{ linked_paper.id | escape }}">{{ linked_paper.title | escape }}</a>
+    {% if include.citation %}
+      {% if linked_paper.status == 'Forthcoming' %}
+        <span class="kh-academic__context">Forthcoming in <em>{{ linked_paper.journal | escape }}</em></span>
+      {% elsif linked_paper.year %}
+        <span class="kh-academic__context"><em>{{ linked_paper.journal | escape }}</em>, {{ linked_paper.year }}</span>
+      {% endif %}
+    {% endif %}
+    {% break %}
+  {% endif %}
+{% endfor %}

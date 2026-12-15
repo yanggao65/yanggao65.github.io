@@ -2,7 +2,7 @@
 permalink: /
 layout: default
 title: "Yang Gao - Assistant Professor, Gies College of Business"
-description: "Yang Gao is an Assistant Professor of Business Administration at the Gies College of Business, University of Illinois Urbana-Champaign. His research focuses on artificial intelligence, misinformation, and digital customer voice."
+description: "Yang Gao, Assistant Professor at Gies College of Business, uses causal inference and applied machine learning to study social media, artificial intelligence, misinformation, and digital customer voice."
 header:
   image: yang-gao-share.jpg
   image_alt: Yang Gao

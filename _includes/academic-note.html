@@ -1,0 +1,15 @@
+<div class="kh-preview__mentions kh-preview__mentions--recognition">
+  <span class="kh-preview__mention-label" id="{{ include.id | escape }}">{{ include.label | escape }}</span>
+  {% if include.text %}
+    <div>{{ include.text | escape }}</div>
+  {% else %}
+    <ul class="kh-preview__award-list" role="list" aria-labelledby="{{ include.id | escape }}">
+      {% for honor in include.honors %}
+        <li class="kh-preview__award-note">{% if honor.kind == 'finalist' %}{{ honor.title | escape }}, {{ honor.organization | escape }} {{ honor.year | escape }}{% else %}{{ honor.paper_note | default: honor.title | escape }}{% endif %}</li>
+      {% endfor %}
+      {% for item in include.items %}
+        <li class="kh-preview__award-note">{{ item | markdownify | remove: '<p>' | remove: '</p>' }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>

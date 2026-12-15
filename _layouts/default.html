@@ -11,19 +11,18 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body{% if page.classes %} class="{{ page.classes }}"{% endif %}>
+  <body class="site-layout{% if page.classes %} {{ page.classes }}{% endif %}">
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}
 
-    {{ content }}
+    {% if page.classes contains 'redesign-preview' %}
+      {{ content }}
+    {% else %}
+      <div class="site-layout__content">{{ content }}</div>
+    {% endif %}
 
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
+    {% include footer.html %}
 
     {% include scripts.html %}
 

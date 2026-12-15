@@ -4,7 +4,7 @@ require 'uri'
 require 'yaml'
 
 ROOT = File.expand_path(ARGV.fetch(0, '_site'))
-PATHS = %w[/ /awards/ /misc/].freeze
+PATHS = %w[/ /students/ /awards/ /service/ /misc/].freeze
 SLUG = /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/
 config = YAML.safe_load_file('_config.yml', aliases: true)
 origin = URI.join(config.fetch('url'), config.fetch('baseurl') + '/')
@@ -39,10 +39,28 @@ papers.each do |paper|
     errors << "Missing media title or URL: #{id}" if %w[title url].any? { |key| mention[key].to_s.strip.empty? }
   end
 end
-data('honors').each do |honor|
+honors = data('honors')
+honors.each do |honor|
   errors << "Missing award title or year" if %w[title year].any? { |key| honor[key].to_s.strip.empty? }
   next unless honor['paper_id']
   errors << "Unknown award paper: #{honor['paper_id']}" unless papers.any? { |paper| paper['id'] == honor['paper_id'] }
+end
+honor_ids = honors.filter_map { |honor| honor['id'] }
+errors << 'Duplicate honor IDs' unless honor_ids.uniq == honor_ids
+data('students').each do |group|
+  group.fetch('students').each do |student|
+    name = student.fetch('name')
+    Array(student['honor_ids']).each do |id|
+      errors << "Unknown honor for #{name}: #{id}" unless honor_ids.include?(id)
+    end
+    Array(student['research']).each do |work|
+      if work['paper_id']
+        errors << "Unknown paper for #{name}: #{work['paper_id']}" unless papers.any? { |paper| paper['id'] == work['paper_id'] }
+      elsif work['title'].to_s.strip.empty?
+        errors << "Missing research title for #{name}"
+      end
+    end
+  end
 end
 data('gallery').each do |photo|
   errors << "Missing photo fields: #{photo['src']}" if %w[src alt].any? { |key| photo[key].to_s.strip.empty? } ||

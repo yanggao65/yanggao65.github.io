@@ -5,18 +5,42 @@
   organization: INFORMS Information Systems Society
   url: https://giesbusiness.illinois.edu/news/2026/11/02/yang-gao-earns-informs-iss-young-scholar-award
 - title: CIST 2026 Best Student Paper Award
+  id: cist-student-paper-2026
   year: "2026"
   organization: Conference on Information Systems and Technology (CIST)
   paper_id: political-bias
 - title: INFORMS Social Media Analytics Best Student Paper Competition Award
+  id: informs-sma-student-paper-2026
   year: "2026"
   organization: INFORMS Social Media Analytics Section
   paper_id: political-bias
+- title: ICIS 2026 Best Student Paper Award
+  id: icis-student-paper-2026
+  year: "2026"
+  organization: International Conference on Information Systems (ICIS)
+  paper_id: political-bias
+- title: ICIS 2026 Best Paper Award for Track
+  track: Platforms, Sharing Economy, and Crowds
+  id: icis-best-paper-in-track-2026
+  year: "2026"
+  organization: International Conference on Information Systems (ICIS)
+  paper_id: political-bias
+  paper_note: ICIS 2026 Best Paper in Track Award
 - title: Gies Advanced Study Scholar
   year: "2026-2027"
   featured: true
   organization: Gies College of Business, University of Illinois Urbana-Champaign
   url: https://giesbusiness.illinois.edu/news/2026/06/01/beardsley--gao--lagaras-named-gies-advanced-study-scholars
+- title: Finalist, Best Paper by Junior Faculty
+  year: "2025"
+  organization: OSU AI in Business
+  kind: finalist
+  paper_id: influencers-delegate-replies
+- title: Finalist, Best Paper by Doctoral Student
+  year: "2025"
+  organization: OSU AI in Business
+  kind: finalist
+  paper_id: youtube-auto-dubbing
 - title: Excellence in Research for Junior Faculty
   year: "2024"
   organization: Gies College of Business, University of Illinois Urbana-Champaign
@@ -28,3 +52,4 @@
   year: "2021"
   organization: International Conference on Information Systems (ICIS)
   paper_id: social-media-product-recalls
+  paper_note: ICIS 2021 Best Paper in Track Award

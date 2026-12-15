@@ -232,12 +232,7 @@
       of crowdchecking systems in addressing divisive misinformation that is prevalent and harmful on social
       media. It underscores the need for more careful algorithm design and provides a promising path to improve
       the reliability of these systems.
-    recognition:
-      id: political-bias-awards
-      label: Awards
-      items:
-      - CIST 2026 Best Student Paper Award
-      - INFORMS Social Media Analytics Best Student Paper Competition Award
+    award_annotation_id: political-bias-awards
   - id: when-ai-joins-the-crowd
     title: 'When AI Joins the Crowd: Human Evaluation of AI-Generated Notes in Crowdchecking'
     authors:
@@ -366,11 +361,7 @@
     media:
     - title: Financial Times
       url: https://www.ft.com/content/e1461081-ca5f-469a-a1e7-7f560a138ee1
-    recognition:
-      id: product-recalls-award
-      label: Award
-      items:
-      - Best Paper in Track Award, ICIS 2021.
+    award_annotation_id: product-recalls-award
   - id: active-service-intervention
     title: >-
       Does Active Service Intervention Drive More Complaints on Social Media? The Roles of Service Quality

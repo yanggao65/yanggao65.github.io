@@ -33,13 +33,7 @@ sitemap: true
         </h3>
         {% if honor.organization %}<p class="kh-awards__context">{{ honor.organization | escape }}</p>{% endif %}
         {% if honor.paper_id %}
-          {% for topic in site.data.research %}
-            {% assign associated = topic.papers | where: 'id', honor.paper_id | first %}
-            {% if associated %}
-              <p class="kh-awards__context"><a href="{{ '/' | relative_url }}#{{ associated.id | escape }}">{{ associated.title | escape }}</a></p>
-              {% break %}
-            {% endif %}
-          {% endfor %}
+          <p class="kh-awards__context">{% include academic-paper-link.html paper_id=honor.paper_id %}</p>
         {% endif %}
       </li>
       {% endfor %}

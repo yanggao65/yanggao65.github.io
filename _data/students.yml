@@ -1,0 +1,50 @@
+- id: former-doctoral-students
+  title: Former Doctoral Students
+  students:
+    - id: maggie-mengqing-zhang
+      name: Maggie Mengqing Zhang
+      website: https://drmaggiezhang.com/
+      degree: Ph.D. in Communication
+      institution: University of Illinois Urbana-Champaign
+      graduation_year: 2025
+      advisor: Yang Gao
+      placement:
+        role: Tenure-track position in Information Systems
+        institution: University of Oklahoma
+      previous_appointments:
+        - role: Postdoctoral Research Associate
+          school: McIntire School of Commerce
+          institution: University of Virginia
+      research:
+        - paper_id: influencers-delegate-replies
+        - paper_id: crowdchecking-community-notes
+        - paper_id: social-bot-socialization
+        - title: "Bond with Social Bot: A Hidden Markov Model of Parasocial Relationship Dynamics in Human-AI Interaction"
+          url: https://doi.org/10.2139/ssrn.7023798
+- id: current-doctoral-students
+  title: Current Doctoral Students
+  students:
+    - id: adam-shenxiong-li
+      name: Adam Shenxiong Li
+      degree: Ph.D. Candidate in Information Systems
+      school: Simon Business School
+      institution: University of Rochester
+      co_advisor: Huaxia Rui
+      honor_ids:
+        - cist-student-paper-2026
+        - informs-sma-student-paper-2026
+      research:
+        - paper_id: bias-of-the-crowd
+        - paper_id: political-bias
+        - paper_id: when-ai-joins-the-crowd
+- id: dissertation-committees
+  title: Doctoral Dissertation Committees
+  students:
+    - id: shreya-gokhale
+      name: Shreya Gokhale
+      degree: Ph.D. Candidate in Operations Management
+      institution: University of Illinois Urbana-Champaign
+    - id: qi-guo
+      name: Qi Guo
+      degree: Ph.D. Candidate in Marketing
+      institution: University of Illinois Urbana-Champaign
